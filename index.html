@@ -32,24 +32,43 @@
           </div>
         </div>
 
-        <div class="phone-wrap">
-          <div class="phone float" aria-hidden="true">
-            <div class="screen">
-              <div class="rest">
-                <div class="logo">🍕</div>
-                <div><b>Pizzeria um die Ecke</b><div class="sub">20–30 Min. · bei 3 Apps</div></div>
+        <div class="phones up" aria-hidden="true">
+          <!-- Hinten: Startseite der App mit den besten Deals -->
+          <div class="phone-wrap back">
+            <div class="phone">
+              <div class="screen">
+                <div class="island"></div>
+                <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+                <div class="app">
+                  <div class="brandrow"><span class="mid" data-tuks="2" data-first="#111"></span></div>
+                  <div class="cats"><b>Essen</b><span>Markt</span><span>Drinks</span><span>Apotheke</span></div>
+                  <div class="addr2">Liefern an <b>Torstraße 1 ⌄</b></div>
+                  <div class="search">🔍 Restaurant oder Gericht</div>
+                  <div class="h">Top Ersparnis</div>
+                  <div class="deal"><div class="pic">🍕</div><div><i>NUR BEI WOLT</i><b>Kauf 1, erhalte 1 gratis</b><span>Pizzeria um die Ecke</span></div></div>
+                  <div class="deal"><div class="pic">🛒</div><div><i>BESSER BEI UBER EATS</i><b>−20 % auf Obst</b><span>Tante-Emma-Laden</span></div></div>
+                  <div class="deal"><div class="pic">💊</div><div><i>GRATIS BEI LIEFERANDO</i><b>Lieferung gratis</b><span>Kiez-Apotheke</span></div></div>
+                </div>
+                <div class="tabbar"><span class="on">● Vergleich</span><span>♥ Favoriten</span><span>◉ Profil</span></div>
+                <div class="home-bar"></div>
               </div>
-              <div class="label">SCHNELLVERGLEICH</div>
-              <div class="tiles">
-                <div class="tile best"><i>NUR BEI WOLT</i>Kauf 1, erhalte 1 gratis</div>
-                <div class="tile dark"><i>GERICHTE</i>3 Gerichte günstiger bei Wolt</div>
-                <div class="tile"><i>LIEFERUNG</i>0,49 € bei Uber Eats</div>
-                <div class="tile"><i>NEUKUNDEN</i>−10 € bei Uber Eats</div>
-              </div>
-              <div class="order">Bei Wolt bestellen ↗</div>
             </div>
           </div>
-          <div class="toast pop" aria-hidden="true">Neuer Preissieger: Wolt<small>ca. 5,70 € günstiger</small></div>
+          <!-- Vorn: Vergleich eines Ladens; die drei Beispiele wechseln sich ab -->
+          <div class="phone-wrap front">
+            <div class="phone">
+              <div class="screen">
+                <div class="island"></div>
+                <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+                <div class="app">
+                  <div class="top"><span class="back-arrow">‹</span><div class="addr">Liefern an<b>Torstraße 1</b></div></div>
+                  <div class="scene" id="scene"></div>
+                </div>
+                <div class="tabbar"><span class="on">● Vergleich</span><span>♥ Favoriten</span><span>◉ Profil</span></div>
+                <div class="home-bar"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -126,22 +145,53 @@
     document.querySelectorAll(".apps-und").forEach(function (e) { e.textContent = list("und"); });
     document.querySelectorAll(".apps-oder").forEach(function (e) { e.textContent = list("oder"); });
 
-    // Beispiel-Vergleich: ein Laden zufällig (Beispieldaten)
+    // Beispiele: drei Läden, jeder mit einer anderen App vorn. Sie wechseln sich ab, damit keine App bevorzugt wirkt (Beispieldaten).
     var shops = [
-      { name: "Pizzeria um die Ecke", sub: "Restaurant · 3 Gerichte inkl. Lieferung", rows: [
-        ["Wolt", "0,49 €", "2 für 1 auf Pizzen", "24,40 €"], ["Lieferando", "2,49 €", "10 % auf ausgewählte", "30,10 €"], ["Uber Eats", "1,99 €", "–", "31,90 €"]] },
-      { name: "Tante-Emma-Laden", sub: "Lebensmittel · Einkauf mit 8 Artikeln inkl. Lieferung", rows: [
-        ["Uber Eats", "0,99 €", "−20 % auf Obst", "31,20 €"], ["Wolt", "1,99 €", "–", "36,40 €"], ["Lieferando", "2,49 €", "–", "37,10 €"]] },
-      { name: "Kiez-Apotheke", sub: "Apotheke · 3 Drogerie-Artikel inkl. Lieferung", rows: [
-        ["Lieferando", "gratis", "–", "21,40 €"], ["Uber Eats", "1,99 €", "−10 % auf Pflege", "22,10 €"], ["Wolt", "2,49 €", "–", "23,90 €"]] }
+      { name: "Pizzeria um die Ecke", icon: "🍕", sub: "Restaurant · 3 Gerichte inkl. Lieferung", meta: "20–30 Min. · bei 3 Apps",
+        tiles: [["NUR BEI WOLT", "Kauf 1, erhalte 1 gratis"], ["GERICHTE", "3 Gerichte günstiger bei Wolt"], ["LIEFERUNG", "0,49 € bei Wolt"], ["NEUKUNDEN", "−10 € bei Uber Eats"]],
+        items: [["Margherita", "bei Wolt", "7,90 €"], ["Salami", "bei Wolt & Lieferando", "8,90 €"], ["Tiramisu", "überall gleich", "4,50 €"]], label: "GERICHTE",
+        rows: [["Wolt", "0,49 €", "2 für 1 auf Pizzen", "24,40 €"], ["Lieferando", "2,49 €", "10 % auf ausgewählte", "30,10 €"], ["Uber Eats", "1,99 €", "–", "31,90 €"]] },
+      { name: "Tante-Emma-Laden", icon: "🛒", sub: "Lebensmittel · Einkauf mit 8 Artikeln inkl. Lieferung", meta: "15–25 Min. · bei 3 Apps",
+        tiles: [["NUR BEI UBER EATS", "−20 % auf Obst"], ["ARTIKEL", "5 Artikel günstiger bei Uber Eats"], ["LIEFERUNG", "0,99 € bei Uber Eats"], ["NEUKUNDEN", "−5 € bei Wolt"]],
+        items: [["Bananen, 1 kg", "bei Uber Eats", "1,99 €"], ["Vollmilch, 1 l", "bei Uber Eats & Wolt", "1,19 €"], ["Bauernbrot", "überall gleich", "2,49 €"]], label: "ARTIKEL",
+        rows: [["Uber Eats", "0,99 €", "−20 % auf Obst", "31,20 €"], ["Wolt", "1,99 €", "–", "36,40 €"], ["Lieferando", "2,49 €", "–", "37,10 €"]] },
+      { name: "Kiez-Apotheke", icon: "💊", sub: "Apotheke · 3 Drogerie-Artikel inkl. Lieferung", meta: "25–40 Min. · bei 3 Apps",
+        tiles: [["LIEFERUNG", "gratis bei Lieferando"], ["ARTIKEL", "2 Artikel günstiger bei Lieferando"], ["NUR BEI UBER EATS", "−10 % auf Pflege"], ["NEUKUNDEN", "−5 € bei Wolt"]],
+        items: [["Zahnpasta", "bei Lieferando", "2,95 €"], ["Sonnencreme", "bei Lieferando & Uber Eats", "9,95 €"], ["Pflaster", "überall gleich", "3,49 €"]], label: "ARTIKEL",
+        rows: [["Lieferando", "gratis", "–", "21,40 €"], ["Uber Eats", "1,99 €", "−10 % auf Pflege", "22,10 €"], ["Wolt", "2,49 €", "–", "23,90 €"]] }
     ];
-    var s = shops[Math.floor(Math.random() * shops.length)];
-    var h = "<h3>" + s.name + "</h3><div class='sub'>" + s.sub + "</div><table><tr><th>APP</th><th>LIEFERUNG</th><th>AKTION</th><th>GESAMT</th></tr>";
-    s.rows.forEach(function (r, i) {
-      h += "<tr" + (i === 0 ? " class='win'" : "") + "><td><b>" + r[0] + "</b>" + (i === 0 ? "<span class='badge'>✓ Bester Preis</span>" : "") +
-        "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>";
-    });
-    document.getElementById("beispiel").innerHTML = h + "</table>";
+    function cents(t) { return parseFloat(t.replace(/[^0-9,]/g, "").replace(",", ".")); }
+    function euro(v) { return v.toFixed(2).replace(".", ",") + " €"; }
+    function phone(s) {
+      var best = s.rows[0][0], base = cents(s.rows[0][3]);
+      var extra = s.rows.slice(1).map(function (r) { return [r[0], "+" + euro(cents(r[3]) - base)]; });
+      var t = s.tiles.map(function (x, i) { return "<div class='tile" + (i === 0 ? " best" : i === 1 ? " dark" : "") + "'><i>" + x[0] + "</i>" + x[1] + "</div>"; }).join("");
+      var it = s.items.map(function (x) { return "<div><span><b>" + x[0] + "</b><small>" + x[1] + "</small></span><b>" + x[2] + "</b></div>"; }).join("");
+      document.getElementById("scene").innerHTML =
+        "<div class='rest'><div class='logo'>" + s.icon + "</div><div><div class='name'>" + s.name + "</div><div class='sub'>" + s.meta + "</div></div></div>" +
+        "<div class='label'>SCHNELLVERGLEICH</div><div class='tiles'>" + t + "</div>" +
+        "<div class='order'>Bei " + best + " bestellen ↗</div>" +
+        "<div class='others'>" + extra.map(function (e) { return "<span>" + e[0] + " <em>" + e[1] + "</em></span>"; }).join("") + "</div>" +
+        "<div class='label'>" + s.label + "</div><div class='dishes'>" + it + "</div>";
+    }
+    function table(s) {
+      var h = "<h3>" + s.name + "</h3><div class='sub'>" + s.sub + "</div><table><tr><th>APP</th><th>LIEFERUNG</th><th>AKTION</th><th>GESAMT</th></tr>";
+      s.rows.forEach(function (r, i) {
+        h += "<tr" + (i === 0 ? " class='win'" : "") + "><td><b>" + r[0] + "</b>" + (i === 0 ? "<span class='badge'>✓ Bester Preis</span>" : "") +
+          "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>";
+      });
+      document.getElementById("beispiel").innerHTML = h + "</table>";
+    }
+    var at = Math.floor(Math.random() * shops.length);
+    phone(shops[at]); table(shops[at]);
+    // Alle 5 Sekunden zum nächsten Laden wechseln, mit kurzem Überblenden
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var wrap = document.querySelector(".phone-wrap.front");
+      setInterval(function () {
+        wrap.classList.add("swap");
+        setTimeout(function () { at = (at + 1) % shops.length; phone(shops[at]); table(shops[at]); wrap.classList.remove("swap"); }, 350);
+      }, 7000);
+    }
   </script>
 </body>
 </html>
