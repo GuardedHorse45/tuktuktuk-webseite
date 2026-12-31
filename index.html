@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tuktuk – Gleicher Laden. Andere Preise.</title>
-  <meta name="description" content="tuktuk vergleicht Lieferando, Uber Eats und Wolt: Lieferpreis, Aktionen und Gerichte in Sekunden. Kostenlos und ohne Konto.">
+  <meta name="description" content="tuktuk vergleicht Lieferando, UberEats und Wolt: Lieferpreis, Aktionen und Gerichte in Sekunden. Kostenlos und ohne Konto.">
   <meta name="theme-color" content="#16131d">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,7 +24,7 @@
         <div class="up">
           <div class="big" data-tuks="6" data-wave></div>
           <h1>Gleicher Laden.<br><span>Andere Preise.</span></h1>
-          <p class="lead">tuktuk vergleicht <strong class="apps-und">Lieferando, Uber Eats und Wolt</strong> – Lieferpreis, Aktionen und Gerichte. In Sekunden.</p>
+          <p class="lead">tuktuk vergleicht <strong class="apps-und">Lieferando, UberEats und Wolt</strong> – Lieferpreis, Aktionen und Gerichte. In Sekunden.</p>
           <div class="store" id="app">
             <span class="btn grad">Bald im App Store</span>
             <small>kostenlos · ohne Konto nutzbar</small>
@@ -131,7 +131,7 @@
           <a href="datenschutz.html">Datenschutz</a>
         </div>
       </div>
-      <p>tuktuk ist eine unabhängige App und kein Partner von <span class="apps-oder">Lieferando, Uber Eats oder Wolt</span>. Die Namen gehören den jeweiligen Firmen. Links zu Anbietern können Werbung sein (Provision).</p>
+      <p>tuktuk ist eine unabhängige App und kein Partner von <span class="apps-oder">Lieferando, UberEats oder Wolt</span>. Die Namen gehören den jeweiligen Firmen. Links zu Anbietern können Werbung sein (Provision).</p>
     </div>
   </footer>
 
@@ -139,7 +139,7 @@
   <script>
     // Reihenfolge der Apps bei jedem Aufruf neu mischen, damit keine bevorzugt wirkt (nichts wird gespeichert)
     function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-    var apps = mix(["Lieferando", "Uber Eats", "Wolt"]);
+    var apps = mix(["Lieferando", "UberEats", "Wolt"]);
     function list(word) { return apps[0] + ", " + apps[1] + " " + word + " " + apps[2]; }
     document.querySelectorAll(".apps-und").forEach(function (e) { e.textContent = list("und"); });
     document.querySelectorAll(".apps-oder").forEach(function (e) { e.textContent = list("oder"); });
@@ -147,17 +147,17 @@
     // Beispiele: drei Läden, jeder mit einer anderen App vorn. Sie wechseln sich ab, damit keine App bevorzugt wirkt (Beispieldaten).
     var shops = [
       { name: "Pizzeria um die Ecke", icon: "🍕", sub: "Restaurant · 3 Gerichte inkl. Lieferung", meta: "20–30 Min. · bei 3 Apps",
-        tiles: [["NUR BEI WOLT", "Kauf 1, erhalte 1 gratis"], ["GERICHTE", "3 Gerichte günstiger bei Wolt"], ["LIEFERUNG", "0,49 € bei Wolt"], ["NEUKUNDEN", "−10 € bei Uber Eats"]],
+        tiles: [["NUR BEI WOLT", "Kauf 1, erhalte 1 gratis"], ["GERICHTE", "3 Gerichte günstiger bei Wolt"], ["LIEFERUNG", "0,49 € bei Wolt"], ["NEUKUNDEN", "−10 € bei UberEats"]],
         items: [["Margherita", "bei Wolt", "7,90 €"], ["Salami", "bei Wolt & Lieferando", "8,90 €"], ["Tiramisu", "überall gleich", "4,50 €"]], label: "GERICHTE",
-        rows: [["Wolt", "0,49 €", "2 für 1 auf Pizzen", "24,40 €"], ["Lieferando", "2,49 €", "10 % auf ausgewählte", "30,10 €"], ["Uber Eats", "1,99 €", "–", "31,90 €"]] },
+        rows: [["Wolt", "0,49 €", "2 für 1 auf Pizzen", "24,40 €"], ["Lieferando", "2,49 €", "10 % auf ausgewählte", "30,10 €"], ["UberEats", "1,99 €", "–", "31,90 €"]] },
       { name: "Tante-Emma-Laden", icon: "🛒", sub: "Lebensmittel · Einkauf mit 8 Artikeln inkl. Lieferung", meta: "15–25 Min. · bei 3 Apps",
-        tiles: [["NUR BEI UBER EATS", "−20 % auf Obst"], ["ARTIKEL", "5 Artikel günstiger bei Uber Eats"], ["LIEFERUNG", "0,99 € bei Uber Eats"], ["NEUKUNDEN", "−5 € bei Wolt"]],
-        items: [["Bananen, 1 kg", "bei Uber Eats", "1,99 €"], ["Vollmilch, 1 l", "bei Uber Eats & Wolt", "1,19 €"], ["Bauernbrot", "überall gleich", "2,49 €"]], label: "ARTIKEL",
-        rows: [["Uber Eats", "0,99 €", "−20 % auf Obst", "31,20 €"], ["Wolt", "1,99 €", "–", "36,40 €"], ["Lieferando", "2,49 €", "–", "37,10 €"]] },
+        tiles: [["NUR BEI UBER EATS", "−20 % auf Obst"], ["ARTIKEL", "5 Artikel günstiger bei UberEats"], ["LIEFERUNG", "0,99 € bei UberEats"], ["NEUKUNDEN", "−5 € bei Wolt"]],
+        items: [["Bananen, 1 kg", "bei UberEats", "1,99 €"], ["Vollmilch, 1 l", "bei UberEats & Wolt", "1,19 €"], ["Bauernbrot", "überall gleich", "2,49 €"]], label: "ARTIKEL",
+        rows: [["UberEats", "0,99 €", "−20 % auf Obst", "31,20 €"], ["Wolt", "1,99 €", "–", "36,40 €"], ["Lieferando", "2,49 €", "–", "37,10 €"]] },
       { name: "Kiez-Apotheke", icon: "💊", sub: "Apotheke · 3 Drogerie-Artikel inkl. Lieferung", meta: "25–40 Min. · bei 3 Apps",
         tiles: [["LIEFERUNG", "gratis bei Lieferando"], ["ARTIKEL", "2 Artikel günstiger bei Lieferando"], ["NUR BEI UBER EATS", "−10 % auf Pflege"], ["NEUKUNDEN", "−5 € bei Wolt"]],
-        items: [["Zahnpasta", "bei Lieferando", "2,95 €"], ["Sonnencreme", "bei Lieferando & Uber Eats", "9,95 €"], ["Pflaster", "überall gleich", "3,49 €"]], label: "ARTIKEL",
-        rows: [["Lieferando", "gratis", "–", "21,40 €"], ["Uber Eats", "1,99 €", "−10 % auf Pflege", "22,10 €"], ["Wolt", "2,49 €", "–", "23,90 €"]] }
+        items: [["Zahnpasta", "bei Lieferando", "2,95 €"], ["Sonnencreme", "bei Lieferando & UberEats", "9,95 €"], ["Pflaster", "überall gleich", "3,49 €"]], label: "ARTIKEL",
+        rows: [["Lieferando", "gratis", "–", "21,40 €"], ["UberEats", "1,99 €", "−10 % auf Pflege", "22,10 €"], ["Wolt", "2,49 €", "–", "23,90 €"]] }
     ];
     function cents(t) { return parseFloat(t.replace(/[^0-9,]/g, "").replace(",", ".")); }
     function euro(v) { return v.toFixed(2).replace(".", ",") + " €"; }
